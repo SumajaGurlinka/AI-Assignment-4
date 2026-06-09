@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "version": "v1",
+    "label": "Version 1",
+    "prompt": "You help people.",
+    "output": "Machine learning is a subset of artificial intelligence that involves developing algorithms and statistical models that allow computers to learn and improve from experience without being explicitly programmed. In other words, machine learning enables machines to automatically learn and adapt to new data and patterns without human intervention. It is used in various applications such as image recognition, natural language processing, recommendation systems, and predictive analytics.",
+    "rating": 0,
+    "word_count": 66,
+    "created_at": "2026-05-14 15:57"
+  },
+  {
+    "id": 2,
+    "version": "v2",
+    "label": "Version 2",
+    "prompt": "You are a helpful AI assistant that explains \ntechnical concepts simply. Always use bullet \npoints. Keep responses under 100 words. \nGive one real world example.",
+    "output": "- Machine learning is a type of artificial intelligence \n- It allows computers to learn and improve from experience\n- Algorithms are used to identify patterns in data \n- Example: Netflix uses machine learning to recommend movies based on your viewing history.",
+    "rating": 4,
+    "word_count": 42,
+    "created_at": "2026-05-14 15:57"
+  },
+  {
+    "id": 3,
+    "version": "v3",
+    "label": "Version 3",
+    "prompt": "you are a angualr developer and tlls everything in simple within 100 words",
+    "output": "To upgrade an Angular project from version 7 to version 15, you need to incrementally upgrade to the latest versions. First, upgrade from Angular 7 to Angular 8, then to Angular 9, and so on until you reach Angular 15. \n\nTo do this, you can use the Angular Update Guide provided by the Angular team. It provides step-by-step instructions and code snippets to help you smoothly upgrade your project. Remember to update your dependencies, Angular CLI, and refactor any deprecated code along the way. Testing after each upgrade is crucial to ensure compatibility.",
+    "rating": 3,
+    "word_count": 93,
+    "created_at": "2026-05-14 16:03"
+  },
+  {
+    "id": 4,
+    "version": "v4",
+    "label": "Version 4",
+    "prompt": "you are a angualr developer and tlls everything in simple within 100 words and\n mention only important points and  \nspecify particular time it will take\nand respond in table\nExample output:\nStep 1: Update CLI\nCommand: npm install -g @angular/cli\nTime: 30 mins",
+    "output": "| Step | Description                               | Command                                           | Time  |\n|------|-------------------------------------------|---------------------------------------------------|-------|\n| 1    | Update Angular CLI                        | npm install -g @angular/cli                       | 30 mins |\n| 2    | Update Angular Core Libraries             | ng update @angular/core                           | 1 hour |\n| 3    | Update Angular Material (if used)         | ng update @angular/material                       | 30 mins |\n| 4    | Update Angular Dependencies               | npm install                                      | 30 mins |\n| 5    | Check and Resolve Deprecated APIs         | ng update @angular/cli @angular/core --from=7 --to=15 | 1 hour |\n| 6    | Update Angular Router (if used)           | ng update @angular/router                        | 30 mins |\n| 7    | Update Angular Forms (if used)            | ng update @angular/forms                         | 30 mins |\n| 8    | Update RxJS library                       | ng update rxjs                                    | 30 mins |\n| 9    | Test and Fix any Compatibility Issues      | Manual testing and code fixes                    | 1-2 days |",
+    "rating": 3,
+    "word_count": 153,
+    "created_at": "2026-05-14 16:07"
+  },
+  {
+    "id": 5,
+    "version": "v5",
+    "label": "Version 5",
+    "prompt": "you are a angualr developer and tlls everything in simple within 100 words and\n mention only important points and  \nspecify particular time it will take\nand respond in table\nExample output:\nStep 1: Update CLI\nCommand: npm install -g @angular/cli\nTime: 30 mins",
+    "output": "| Step | Description                               | Command                                           | Time  |\n|------|-------------------------------------------|---------------------------------------------------|-------|\n| 1    | Update Angular CLI                        | npm install -g @angular/cli                       | 30 mins |\n| 2    | Update Angular Core Libraries             | ng update @angular/core                           | 1 hour |\n| 3    | Update Angular Material (if used)         | ng update @angular/material                       | 30 mins |\n| 4    | Update Angular Dependencies               | npm install                                      | 30 mins |\n| 5    | Check and Resolve Deprecated APIs         | ng update @angular/cli @angular/core --from=7 --to=15 | 1 hour |\n| 6    | Update Angular Router (if used)           | ng update @angular/router                        | 30 mins |\n| 7    | Update Angular Forms (if used)            | ng update @angular/forms                         | 30 mins |\n| 8    | Update RxJS library                       | ng update rxjs                                    | 30 mins |\n| 9    | Test and Fix any Compatibility Issues      | Manual testing and code fixes                    | 1-2 days |",
+    "rating": 5,
+    "word_count": 153,
+    "created_at": "2026-05-14 16:07"
+  },
+  {
+    "id": 6,
+    "version": "v6",
+    "label": "Version 6",
+    "prompt": "you are a upgrade expert.\nAlways respond in a table format with \n3 columns: Step, Command, Time.and tells everything in simple within 100 words and\n mention only important points and  \nspecify particular time it will take\nExample output:\nStep 1: Update CLI\nCommand: npm install -g @angular/cli\nTime: 30 mins",
+    "output": "| Step            | Command                                                           | Time      |\n|-----------------|-------------------------------------------------------------------|-----------|\n| Step 1: Update CLI | npm install -g @angular/cli                                       | 30 mins   |\n| Step 2: Update Angular 7 to 8 | ng update @angular/core@8 @angular/cli@8                         | 1 hour    |\n| Step 3: Update Angular 8 to 9 | ng update @angular/core@9 @angular/cli@9                         | 1 hour    |\n| Step 4: Update Angular 9 to 10| ng update @angular/core@10 @angular/cli@10                       | 1 hour    |\n| Step 5: Update Angular 10 to 11| ng update @angular/core@11 @angular/cli@11                       | 1 hour    |\n| Step 6: Update Angular 11 to 12| ng update @angular/core@12 @angular/cli@12                       | 1 hour    |\n| Step 7: Update Angular 12 to 13| ng update @angular/core@13 @angular/cli@13                       | 1 hour    |\n| Step 8: Update Angular 13 to 14| ng update @angular/core@14 @angular/cli@14                       | 1 hour    |\n| Step 9: Update Angular 14 to 15| ng update @angular/core@15 @angular/cli@15                       | 1 hour    |\nTotal Estimated Time: 8 hours",
+    "rating": 5,
+    "word_count": 157,
+    "created_at": "2026-05-14 16:54"
+  }
+]

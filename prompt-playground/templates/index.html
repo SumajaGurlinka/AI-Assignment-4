@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prompt Testing Playground</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f4ff; min-height: 100vh; padding: 28px 16px; color: #1a1a2e; }
+
+    .header { text-align: center; margin-bottom: 24px; }
+    .badge { display: inline-block; background: #e8eaff; color: #3a3adb; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; border: 1px solid #c5caff; margin-bottom: 8px; }
+    .header h1 { font-size: 28px; font-weight: 700; }
+    .header h1 span { color: #3a3adb; }
+    .header p { font-size: 13px; color: #777; margin-top: 5px; }
+
+    /* Tabs */
+    .tabs { display: flex; background: white; border-radius: 12px; padding: 5px; border: 1px solid #e0e4ff; box-shadow: 0 2px 8px rgba(58,58,219,0.07); margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .tab { flex: 1; text-align: center; padding: 10px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #888; }
+    .tab.active { background: #3a3adb; color: white; box-shadow: 0 3px 10px rgba(58,58,219,0.3); }
+    .tab:not(.active):hover { background: #f0f4ff; color: #3a3adb; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards */
+    .card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 18px; border: 1px solid #e0e4ff; box-shadow: 0 4px 20px rgba(58,58,219,0.06); }
+    .card h2 { font-size: 17px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card h2 .icon { width: 32px; height: 32px; background: #e8eaff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+
+    /* Form */
+    .field { margin-bottom: 14px; }
+    label { font-size: 13px; font-weight: 600; color: #444; display: block; margin-bottom: 5px; }
+    input[type="text"], textarea, select { width: 100%; padding: 10px 13px; font-size: 14px; font-family: inherit; border: 1.5px solid #e0e4ff; border-radius: 10px; background: #fafbff; color: #1a1a2e; outline: none; transition: border-color 0.2s; }
+    input:focus, textarea:focus, select:focus { border-color: #3a3adb; background: white; }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+    /* Buttons */
+    .btn { padding: 10px 20px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: #3a3adb; color: white; box-shadow: 0 3px 10px rgba(58,58,219,0.3); }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary { background: #f0f4ff; color: #3a3adb; border: 1px solid #c5caff; }
+    .btn-secondary:hover { background: #e8eaff; }
+    .btn-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .btn-danger { background: #fff5f5; color: #c62828; border: 1px solid #ffcdd2; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+    /* Output box */
+    .output-box { background: #fafbff; border: 1.5px solid #e0e4ff; border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 14px; line-height: 1.8; color: #333; white-space: pre-wrap; min-height: 80px; }
+    .output-box.loading { color: #3a3adb; font-style: italic; }
+    .output-box.error { color: #c62828; background: #fff5f5; border-color: #ffcdd2; }
+
+    /* Debug section */
+    .debug-box { margin-top: 14px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px; padding: 14px; }
+    .debug-box h4 { font-size: 13px; font-weight: 700; color: #f57f17; margin-bottom: 8px; }
+    .debug-item { font-size: 13px; color: #555; padding: 4px 0; border-bottom: 1px solid #fff3e0; }
+    .debug-item:last-child { border-bottom: none; }
+
+    /* Stats row */
+    .stats-row { display: flex; gap: 10px; margin-top: 12px; }
+    .stat-pill { background: #e8eaff; color: #3a3adb; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+
+    /* Compare grid */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .compare-card { background: #fafbff; border: 1.5px solid #e0e4ff; border-radius: 12px; padding: 16px; }
+    .compare-card .version-badge { display: inline-block; background: #3a3adb; color: white; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .compare-card .output-text { font-size: 13px; line-height: 1.8; color: #333; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+    .compare-card .label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+
+    /* Version history */
+    .version-item { background: #fafbff; border: 1.5px solid #e0e4ff; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .version-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .version-badge { background: #3a3adb; color: white; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+    .version-label { font-weight: 600; font-size: 14px; color: #1a1a2e; }
+    .version-time { font-size: 12px; color: #aaa; margin-left: auto; }
+    .version-prompt { font-size: 13px; color: #555; background: white; border: 1px solid #e0e4ff; border-radius: 8px; padding: 10px; margin-bottom: 10px; max-height: 80px; overflow-y: auto; line-height: 1.6; }
+    .version-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* Star rating */
+    .stars { display: flex; gap: 4px; }
+    .star { font-size: 18px; cursor: pointer; color: #ddd; transition: color 0.15s; }
+    .star.active { color: #ffc107; }
+    .star:hover { color: #ffc107; }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 40px; color: #aaa; font-size: 14px; }
+    .empty-state .emoji { font-size: 40px; margin-bottom: 10px; }
+
+    @keyframes blink { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+    .dots span { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #3a3adb; margin: 0 2px; animation: blink 1.4s infinite; }
+    .dots span:nth-child(2){animation-delay:.2s} .dots span:nth-child(3){animation-delay:.4s}
+
+    @media(max-width:600px) { .compare-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">🧪 Prompt Lab</div>
+  <h1>Prompt Testing <span>Playground</span></h1>
+  <p>Debug, version, compare and improve your AI prompts</p>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <div class="tab active" id="tab-test" onclick="switchTab('test')">🧪 Test & Debug</div>
+    <div class="tab" id="tab-compare" onclick="switchTab('compare')">⚖️ Compare Versions</div>
+    <div class="tab" id="tab-history" onclick="switchTab('history')">📋 Version History</div>
+  </div>
+
+  <!-- ── Panel 1: Test & Debug ── -->
+  <div class="panel active" id="panel-test">
+    <div class="card">
+      <h2><span class="icon">✍️</span> Write & Test Prompt</h2>
+
+      <div class="field">
+        <label>System Prompt</label>
+        <textarea id="prompt-input" rows="5" placeholder="Write your system prompt here...&#10;&#10;Example: You are a helpful assistant that explains things simply. Always use bullet points and keep responses under 100 words."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Test Input (User Message)</label>
+        <input type="text" id="test-input" placeholder="e.g. What is machine learning?"/>
+      </div>
+
+      <div class="field">
+        <label>Version Label (optional)</label>
+        <input type="text" id="version-label" placeholder="e.g. More detailed version, Shorter version"/>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="run-btn" onclick="runPrompt()">▶ Run Prompt</button>
+        <button class="btn btn-success" id="save-btn" onclick="savePrompt()" disabled>💾 Save Version</button>
+        <button class="btn btn-secondary" onclick="clearAll()">🗑 Clear</button>
+      </div>
+
+      <div id="output-area" class="output-box" style="display:none;"></div>
+      <div class="stats-row" id="stats-row" style="display:none;">
+        <span class="stat-pill" id="word-count-stat">0 words</span>
+        <span class="stat-pill" id="char-count-stat">0 chars</span>
+      </div>
+      <div id="debug-area" style="display:none;"></div>
+
+      <!-- Rating -->
+      <div id="rating-area" style="display:none; margin-top:14px;">
+        <label>Rate this output:</label>
+        <div class="stars" id="stars">
+          <span class="star" onclick="setRating(1)">★</span>
+          <span class="star" onclick="setRating(2)">★</span>
+          <span class="star" onclick="setRating(3)">★</span>
+          <span class="star" onclick="setRating(4)">★</span>
+          <span class="star" onclick="setRating(5)">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Panel 2: Compare ── -->
+  <div class="panel" id="panel-compare">
+    <div class="card">
+      <h2><span class="icon">⚖️</span> Compare Prompt Versions</h2>
+
+      <div class="field">
+        <label>Test Input for Comparison</label>
+        <input type="text" id="compare-input" placeholder="e.g. What is machine learning?"/>
+      </div>
+
+      <div id="compare-selectors">
+        <div class="field">
+          <label>Select versions to compare:</label>
+          <div id="version-checkboxes" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
+            <p style="color:#aaa; font-size:13px;">No saved versions yet. Go to Test & Debug tab to save some.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="comparePrompts()">⚖️ Compare Selected</button>
+      </div>
+
+      <div id="compare-results" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- ── Panel 3: Version History ── -->
+  <div class="panel" id="panel-history">
+    <div class="card">
+      <h2><span class="icon">📋</span> Version History</h2>
+      <div id="history-list">
+        <div class="empty-state">
+          <div class="emoji">📝</div>
+          <p>No prompt versions saved yet.<br>Go to Test & Debug tab to create and save versions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentRating = 0;
+  let currentOutput = "";
+  let savedVersions = [];
+
+  // ── Tab switching ──
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+    if (tab === 'history') loadHistory();
+    if (tab === 'compare') loadCompareSelectors();
+  }
+
+  // ── Star rating ──
+  function setRating(n) {
+    currentRating = n;
+    document.querySelectorAll('.star').forEach((s, i) => {
+      s.classList.toggle('active', i < n);
+    });
+  }
+
+  // ── Run Prompt ──
+  async function runPrompt() {
+    const prompt = document.getElementById('prompt-input').value.trim();
+    const testInput = document.getElementById('test-input').value.trim();
+    if (!prompt) { alert('Please write a prompt!'); return; }
+
+    const outputArea = document.getElementById('output-area');
+    outputArea.style.display = 'block';
+    outputArea.className = 'output-box loading';
+    outputArea.innerHTML = 'Running prompt <span class="dots"><span></span><span></span><span></span></span>';
+    document.getElementById('debug-area').style.display = 'none';
+    document.getElementById('stats-row').style.display = 'none';
+    document.getElementById('rating-area').style.display = 'none';
+    document.getElementById('run-btn').disabled = true;
+    document.getElementById('save-btn').disabled = true;
+
+    try {
+      const res = await fetch('/run-prompt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, test_input: testInput })
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      currentOutput = data.output;
+
+      outputArea.className = 'output-box';
+      outputArea.textContent = data.output;
+
+      // Stats
+      document.getElementById('stats-row').style.display = 'flex';
+      document.getElementById('word-count-stat').textContent = data.word_count + ' words';
+      document.getElementById('char-count-stat').textContent = data.char_count + ' chars';
+
+      // Debug
+      const debugArea = document.getElementById('debug-area');
+      debugArea.style.display = 'block';
+      debugArea.innerHTML = `
+        <div class="debug-box">
+          <h4>🔍 Prompt Debug Analysis</h4>
+          ${data.debug_issues.map(issue => `<div class="debug-item">${issue}</div>`).join('')}
+        </div>`;
+
+      // Rating
+      document.getElementById('rating-area').style.display = 'block';
+      document.getElementById('save-btn').disabled = false;
+
+    } catch (err) {
+      outputArea.className = 'output-box error';
+      outputArea.textContent = '❌ Error: ' + err.message;
+    } finally {
+      document.getElementById('run-btn').disabled = false;
+      document.getElementById('run-btn').textContent = '▶ Run Prompt';
+    }
+  }
+
+  // ── Save Prompt ──
+  async function savePrompt() {
+    const prompt = document.getElementById('prompt-input').value.trim();
+    const label = document.getElementById('version-label').value.trim();
+    if (!prompt) { alert('No prompt to save!'); return; }
+
+    try {
+      const res = await fetch('/save-prompt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, label, rating: currentRating, output: currentOutput })
+      });
+      const data = await res.json();
+      alert('✅ ' + data.prompt.version + ' saved successfully!');
+      loadCompareSelectors();
+    } catch (err) {
+      alert('Error saving: ' + err.message);
+    }
+  }
+
+  // ── Clear ──
+  function clearAll() {
+    document.getElementById('prompt-input').value = '';
+    document.getElementById('test-input').value = '';
+    document.getElementById('version-label').value = '';
+    document.getElementById('output-area').style.display = 'none';
+    document.getElementById('debug-area').style.display = 'none';
+    document.getElementById('stats-row').style.display = 'none';
+    document.getElementById('rating-area').style.display = 'none';
+    document.getElementById('save-btn').disabled = true;
+    currentRating = 0;
+    currentOutput = '';
+    setRating(0);
+  }
+
+  // ── Load Compare Selectors ──
+  async function loadCompareSelectors() {
+    try {
+      const res = await fetch('/get-prompts');
+      const data = await res.json();
+      savedVersions = data.prompts;
+
+      const container = document.getElementById('version-checkboxes');
+      if (savedVersions.length === 0) {
+        container.innerHTML = '<p style="color:#aaa;font-size:13px;">No saved versions yet.</p>';
+        return;
+      }
+
+      container.innerHTML = savedVersions.map(v => `
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;background:#f0f4ff;padding:6px 12px;border-radius:8px;border:1px solid #e0e4ff;">
+          <input type="checkbox" value="${v.id}" data-version="${v.version}" data-label="${v.label}" data-prompt="${encodeURIComponent(v.prompt)}" data-rating="${v.rating}"/>
+          <strong>${v.version}</strong> — ${v.label}
+          ${'★'.repeat(v.rating || 0)}
+        </label>
+      `).join('');
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // ── Compare Prompts ──
+  async function comparePrompts() {
+    const testInput = document.getElementById('compare-input').value.trim();
+    const checkboxes = document.querySelectorAll('#version-checkboxes input:checked');
+
+    if (checkboxes.length < 2) {
+      alert('Please select at least 2 versions to compare!');
+      return;
+    }
+
+    const prompts = Array.from(checkboxes).map(cb => ({
+      version: cb.dataset.version,
+      label: cb.dataset.label,
+      prompt: decodeURIComponent(cb.dataset.prompt),
+      rating: parseInt(cb.dataset.rating) || 0
+    }));
+
+    const resultsDiv = document.getElementById('compare-results');
+    resultsDiv.innerHTML = '<p style="color:#3a3adb;font-style:italic;">Comparing versions <span class="dots"><span></span><span></span><span></span></span></p>';
+
+    try {
+      const res = await fetch('/compare-prompts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompts, test_input: testInput })
+      });
+      const data = await res.json();
+
+      // Find best (most words)
+      const best = data.results.reduce((a, b) => a.word_count > b.word_count ? a : b);
+
+      resultsDiv.innerHTML = `
+        <div class="compare-grid">
+          ${data.results.map(r => `
+            <div class="compare-card" style="${r.version === best.version ? 'border-color:#3a3adb;' : ''}">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="version-badge">${r.version}</span>
+                ${r.version === best.version ? '<span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid #a5d6a7;">🏆 Best</span>' : ''}
+              </div>
+              <div class="label">📝 ${r.label}</div>
+              <div class="stats-row" style="margin-bottom:10px;">
+                <span class="stat-pill">${r.word_count} words</span>
+                <span class="stat-pill">${r.char_count} chars</span>
+              </div>
+              <div class="output-text">${r.output}</div>
+              <div style="margin-top:10px;">
+                <div style="font-size:12px;font-weight:700;color:#f57f17;margin-bottom:4px;">🔍 Debug:</div>
+                ${r.debug_issues.slice(0,2).map(i => `<div style="font-size:12px;color:#777;">${i}</div>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    } catch (err) {
+      resultsDiv.innerHTML = `<p style="color:#c62828;">❌ Error: ${err.message}</p>`;
+    }
+  }
+
+  // ── Load History ──
+  async function loadHistory() {
+    try {
+      const res = await fetch('/get-prompts');
+      const data = await res.json();
+      const list = document.getElementById('history-list');
+
+      if (data.prompts.length === 0) {
+        list.innerHTML = `<div class="empty-state"><div class="emoji">📝</div><p>No versions saved yet.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = data.prompts.reverse().map(v => `
+        <div class="version-item" id="version-${v.id}">
+          <div class="version-header">
+            <span class="version-badge">${v.version}</span>
+            <span class="version-label">${v.label}</span>
+            <span class="version-time">🕐 ${v.created_at}</span>
+          </div>
+          <div class="version-prompt">${v.prompt}</div>
+          ${v.output ? `<div style="font-size:12px;color:#777;margin-bottom:8px;">📤 Output preview: ${v.output.substring(0,100)}...</div>` : ''}
+          <div class="version-actions">
+            <div class="stars" id="stars-${v.id}">
+              ${[1,2,3,4,5].map(n => `<span class="star ${(v.rating||0) >= n ? 'active' : ''}" onclick="rateVersion(${v.id}, ${n})">★</span>`).join('')}
+            </div>
+            <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px;" onclick="loadPromptIntoEditor('${encodeURIComponent(v.prompt)}', '${v.label}')">📥 Load</button>
+            <button class="btn btn-danger" style="font-size:12px;padding:6px 12px;" onclick="deleteVersion(${v.id})">🗑 Delete</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // ── Rate Version ──
+  async function rateVersion(id, rating) {
+    document.querySelectorAll(`#stars-${id} .star`).forEach((s, i) => {
+      s.classList.toggle('active', i < rating);
+    });
+    await fetch('/rate-prompt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, rating })
+    });
+  }
+
+  // ── Load into editor ──
+  function loadPromptIntoEditor(encodedPrompt, label) {
+    document.getElementById('prompt-input').value = decodeURIComponent(encodedPrompt);
+    document.getElementById('version-label').value = label + ' (edited)';
+    switchTab('test');
+  }
+
+  // ── Delete Version ──
+  async function deleteVersion(id) {
+    if (!confirm('Delete this version?')) return;
+    await fetch(`/delete-prompt/${id}`, { method: 'DELETE' });
+    document.getElementById(`version-${id}`).remove();
+  }
+
+  // Load on start
+  loadCompareSelectors();
+</script>
+</body>
+</html>
